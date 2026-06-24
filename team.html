@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — TextExpander by Trendloom Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800;900&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box }
+
+    :root {
+      --brut-bg: #fffbe6;
+      --brut-surface: #ffffff;
+      --brut-primary: #e64a1f;
+      --brut-secondary: #ffe156;
+      --brut-tertiary: #6c63ff;
+      --brut-green: #0ce47b;
+      --brut-black: #000000;
+      --brut-text: #000000;
+      --brut-shadow: 4px 4px 0px var(--brut-black);
+      --brut-shadow-lg: 6px 6px 0px var(--brut-black);
+      --brut-shadow-sm: 2px 2px 0px var(--brut-black);
+      --brut-border: 2px solid var(--brut-black);
+      --brut-border-thick: 3px solid var(--brut-black);
+      --brut-radius: 4px;
+      --brut-transition: all 0.12s ease;
+      --ff: 'Space Grotesk', 'Inter', 'Helvetica Neue', sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --popup-w: 680px;
+      --popup-h: 620px;
+    }
+
+    [data-theme="dark"] {
+      --brut-bg: #121212;
+      --brut-surface: #1e1e1e;
+      --brut-text: #f0f0f0;
+      --brut-black: #000000;
+      --brut-primary: #ff6b3d;
+      --brut-secondary: #f0c800;
+    }
+
+    [data-theme="light"] {
+      --brut-bg: #fffbe6;
+      --brut-surface: #ffffff;
+      --brut-black: #000000;
+      --brut-text: #000000;
+    }
+
+    html {
+      min-width: var(--popup-w);
+      min-height: var(--popup-h);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--ff);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--brut-text);
+      background: var(--brut-bg);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--brut-primary);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--brut-primary);
+      transition: var(--brut-transition);
+    }
+
+    a:hover {
+      background: var(--brut-primary);
+      color: #fff;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--brut-surface);
+      border-bottom: var(--brut-border-thick);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--brut-shadow);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .header-brand svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .header-brand a {
+      color: var(--brut-text);
+      border: none;
+    }
+
+    .header-brand a:hover {
+      background: transparent;
+      color: var(--brut-primary);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      font-size: 0.875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 0;
+      border-bottom: 3px solid transparent;
+      color: var(--brut-text);
+      transition: var(--brut-transition);
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      border-bottom-color: var(--brut-primary);
+      background: transparent;
+      color: var(--brut-primary);
+    }
+
+    .theme-btn {
+      background: var(--brut-surface);
+      border: var(--brut-border);
+      padding: 6px 10px;
+      cursor: pointer;
+      font-family: var(--ff);
+      font-weight: 800;
+      font-size: 0.875rem;
+      color: var(--brut-text);
+      transition: var(--brut-transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-btn:hover {
+      box-shadow: var(--brut-shadow-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ── Hero ── */
+    .page-hero {
+      background: var(--brut-secondary);
+      color: var(--brut-black);
+      border-bottom: var(--brut-border-thick);
+      padding: 64px 24px 56px;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .page-hero .hero-accent {
+      color: var(--brut-primary);
+    }
+
+    .page-hero p {
+      font-size: 1.125rem;
+      max-width: 640px;
+      margin: 0 auto;
+      font-weight: 600;
+      color: var(--brut-black);
+    }
+
+    /* ── Sections ── */
+    .content-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      flex: 1;
+    }
+
+    .section-block {
+      margin-bottom: 72px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      opacity: 0.75;
+      margin: 0 0 32px;
+      font-weight: 600;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 4px;
+      background: var(--brut-primary);
+      margin: 0;
+      border: none;
+    }
+
+    /* ── Mission / Vision ── */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .mv-card {
+      background: var(--brut-surface);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow-lg);
+      padding: 32px;
+      transition: var(--brut-transition);
+    }
+
+    .mv-card:nth-child(1) { background: var(--brut-secondary); color: var(--brut-black); }
+    .mv-card:nth-child(2) { background: var(--brut-green); color: var(--brut-black); }
+
+    .mv-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--brut-shadow);
+    }
+
+    .mv-card .mv-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .mv-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+
+    .mv-card p {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    /* ── Company intro ── */
+    .company-intro {
+      background: var(--brut-surface);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow-lg);
+      padding: 32px 36px;
+      transition: var(--brut-transition);
+    }
+
+    .company-intro:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--brut-shadow);
+    }
+
+    .company-intro p {
+      margin: 0 0 14px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .company-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── Team grid ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      background: var(--brut-surface);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow-lg);
+      padding: 32px 24px 28px;
+      text-align: center;
+      transition: var(--brut-transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .team-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--brut-shadow);
+    }
+
+    .team-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 0;
+      border: var(--brut-border-thick);
+      background: var(--brut-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--brut-black);
+      margin-bottom: 16px;
+      flex-shrink: 0;
+      box-shadow: var(--brut-shadow-sm);
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      object-fit: cover;
+    }
+
+    .team-card h3 {
+      font-size: 1.125rem;
+      font-weight: 900;
+      margin: 0 0 4px;
+    }
+
+    .team-card .team-role {
+      font-size: 0.8125rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--brut-primary);
+      margin: 0 0 10px;
+    }
+
+    .team-card .team-desc {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .team-card .team-email {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: var(--brut-border);
+      width: 100%;
+    }
+
+    .team-card .team-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      background: var(--brut-secondary);
+      border: var(--brut-border);
+      font-size: 0.6875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .team-add-placeholder {
+      background: var(--brut-bg);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow-lg);
+      padding: 32px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      transition: var(--brut-transition);
+      cursor: pointer;
+      border-color: var(--brut-text);
+    }
+
+    .team-add-placeholder:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--brut-shadow);
+      background: var(--brut-secondary);
+    }
+
+    .team-add-placeholder .plus {
+      width: 48px;
+      height: 48px;
+      border: var(--brut-border-thick);
+      background: var(--brut-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.75rem;
+      color: var(--brut-text);
+      margin-bottom: 12px;
+      box-shadow: var(--brut-shadow-sm);
+    }
+
+    .team-add-placeholder p {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--brut-text);
+    }
+
+    /* ── Contact / Support ── */
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .support-card {
+      background: var(--brut-surface);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow-lg);
+      padding: 28px 24px;
+      transition: var(--brut-transition);
+    }
+
+    .support-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--brut-shadow);
+    }
+
+    .support-card h3 {
+      font-size: 1.125rem;
+      font-weight: 900;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: var(--brut-border);
+    }
+
+    .support-card p {
+      margin: 0 0 10px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .support-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .support-card .support-note {
+      font-size: 0.875rem;
+      opacity: 0.7;
+      margin-top: 10px;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--brut-surface);
+      border-top: var(--brut-border-thick);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+    }
+
+    .footer-sep {
+      color: var(--brut-primary);
+      font-weight: 800;
+    }
+
+    .footer-copy {
+      margin-top: 16px;
+      font-size: 0.8125rem;
+      opacity: 0.7;
+      font-weight: 600;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-hero {
+        padding: 40px 20px 32px;
+      }
+
+      .page-hero h1 {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+      }
+
+      .page-hero p {
+        font-size: 1rem;
+      }
+
+      .content-wrapper {
+        padding: 40px 20px 56px;
+      }
+
+      .site-header {
+        padding: 12px 16px;
+      }
+
+      .header-brand {
+        font-size: 1rem;
+      }
+
+      .header-nav a {
+        font-size: 0.75rem;
+      }
+
+      .section-block {
+        margin-bottom: 56px;
+      }
+
+      .section-title {
+        font-size: 1.375rem;
+      }
+
+      .mv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-hero {
+        padding: 32px 16px 28px;
+      }
+
+      .content-wrapper {
+        padding: 32px 16px 48px;
+      }
+
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .company-intro,
+      .mv-card,
+      .support-card {
+        padding: 20px;
+      }
+
+      .company-intro {
+        padding: 20px;
+      }
+
+      .team-card {
+        padding: 24px 16px 20px;
+      }
+
+      .team-grid {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      <a href="popup.html">TextExpander</a>
+    </div>
+    <div class="header-nav">
+      <a href="popup.html">App</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="team.html" class="active">Team</a>
+      <button class="theme-btn" id="themeToggle" title="Toggle theme">
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>Meet the <span class="hero-accent">Team</span></h1>
+    <p>The people behind TextExpander — building tools that make your words work faster.</p>
+  </section>
+
+  <div class="content-wrapper">
+
+    <!-- Company Introduction -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">About Trendloom Studio</h2>
+        <hr class="section-divider">
+      </div>
+      <div class="company-intro">
+        <p>
+          <strong>Trendloom Studio</strong> is a independent software development studio focused on building
+          productivity tools that respect your privacy and streamline your workflow.
+        </p>
+        <p>
+          Founded on the belief that software should be fast, focused, and fuss-free, we design extensions
+          and applications that solve real problems without bloat, tracking, or unnecessary complexity.
+        </p>
+        <p>
+          TextExpander is our flagship product — a browser extension that lets you create text shortcuts
+          and expand them instantly, saving hours of repetitive typing.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Mission &amp; Vision</h2>
+        <hr class="section-divider">
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card">
+          <span class="mv-icon">&#9878;</span>
+          <h3>Our Mission</h3>
+          <p>
+            Eliminate repetitive typing and streamline digital communication by providing
+            intuitive, privacy-first text expansion tools that adapt to the way you work.
+          </p>
+        </div>
+        <div class="mv-card">
+          <span class="mv-icon">&#128752;</span>
+          <h3>Our Vision</h3>
+          <p>
+            A world where nobody types the same thing twice. We envision seamless,
+            cross-platform text automation that feels as natural as thinking.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Members -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Team Members</h2>
+        <hr class="section-divider">
+      </div>
+      <p class="section-subtitle">The people driving TextExpander forward.</p>
+
+      <div class="team-grid">
+
+        <!-- Lead Developer -->
+        <div class="team-card">
+          <div class="team-avatar">AW</div>
+          <span class="team-badge">Lead Developer</span>
+          <h3>Ajit Waghare</h3>
+          <p class="team-role">Full-Stack &amp; Extension Developer</p>
+          <p class="team-desc">
+            Architect and lead engineer behind TextExpander. Ajit designed the extension's
+            architecture, built the snippet engine, and oversees all development.
+          </p>
+          <div class="team-email">
+            <a href="mailto:supports@trendloomstudio.com">supports@trendloomstudio.com</a>
+          </div>
+        </div>
+
+        <!-- Placeholder for future team members -->
+        <div class="team-add-placeholder">
+          <div class="plus">+</div>
+          <p>Future team member</p>
+        </div>
+
+        <div class="team-add-placeholder">
+          <div class="plus">+</div>
+          <p>Future team member</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Technical Support -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Technical Support</h2>
+        <hr class="section-divider">
+      </div>
+
+      <div class="support-grid">
+        <div class="support-card">
+          <h3>Email Support</h3>
+          <p>For questions, bug reports, or feature requests, reach out to:</p>
+          <p><a href="mailto:supports@trendloomstudio.com">supports@trendloomstudio.com</a></p>
+          <p class="support-note">We aim to respond within 24&ndash;48 hours.</p>
+        </div>
+        <div class="support-card">
+          <h3>Company Information</h3>
+          <p><strong>Trendloom Studio</strong></p>
+          <p>Website: <a href="https://trendloomstudio.com" target="_blank">trendloomstudio.com</a></p>
+          <p>Lead Developer: Ajit Waghare</p>
+          <p class="support-note">&copy; 2026 Trendloom Studio. All rights reserved.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="popup.html">TextExpander</a>
+      <span class="footer-sep">|</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span class="footer-sep">|</span>
+      <a href="team.html">Team</a>
+      <span class="footer-sep">|</span>
+      <a href="mailto:supports@trendloomstudio.com">Contact</a>
+      <span class="footer-sep">|</span>
+      <span>Trendloom Studio</span>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 Trendloom Studio. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="theme.js"></script>
+
+</body>
+</html>

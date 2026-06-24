@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — TextExpander by Trendloom Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800;900&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box }
+
+    :root {
+      --brut-bg: #fffbe6;
+      --brut-surface: #ffffff;
+      --brut-primary: #e64a1f;
+      --brut-secondary: #ffe156;
+      --brut-tertiary: #6c63ff;
+      --brut-green: #0ce47b;
+      --brut-black: #000000;
+      --brut-text: #000000;
+      --brut-shadow: 4px 4px 0px var(--brut-black);
+      --brut-shadow-lg: 6px 6px 0px var(--brut-black);
+      --brut-shadow-sm: 2px 2px 0px var(--brut-black);
+      --brut-border: 2px solid var(--brut-black);
+      --brut-border-thick: 3px solid var(--brut-black);
+      --brut-radius: 4px;
+      --brut-transition: all 0.12s ease;
+      --ff: 'Space Grotesk', 'Inter', 'Helvetica Neue', sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --popup-w: 680px;
+      --popup-h: 620px;
+    }
+
+    [data-theme="dark"] {
+      --brut-bg: #121212;
+      --brut-surface: #1e1e1e;
+      --brut-text: #f0f0f0;
+      --brut-black: #000000;
+      --brut-primary: #ff6b3d;
+      --brut-secondary: #f0c800;
+    }
+
+    [data-theme="light"] {
+      --brut-bg: #fffbe6;
+      --brut-surface: #ffffff;
+      --brut-black: #000000;
+      --brut-text: #000000;
+    }
+
+    html {
+      min-width: var(--popup-w);
+      min-height: var(--popup-h);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--ff);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--brut-text);
+      background: var(--brut-bg);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--brut-primary);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--brut-primary);
+      transition: var(--brut-transition);
+    }
+
+    a:hover {
+      background: var(--brut-primary);
+      color: #fff;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--brut-surface);
+      border-bottom: var(--brut-border-thick);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--brut-shadow);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .header-brand svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .header-brand a {
+      color: var(--brut-text);
+      border: none;
+    }
+
+    .header-brand a:hover {
+      background: transparent;
+      color: var(--brut-primary);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      font-size: 0.875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 0;
+      border-bottom: 3px solid transparent;
+      color: var(--brut-text);
+      transition: var(--brut-transition);
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      border-bottom-color: var(--brut-primary);
+      background: transparent;
+      color: var(--brut-primary);
+    }
+
+    .theme-btn {
+      background: var(--brut-surface);
+      border: var(--brut-border);
+      padding: 6px 10px;
+      cursor: pointer;
+      font-family: var(--ff);
+      font-weight: 800;
+      font-size: 0.875rem;
+      color: var(--brut-text);
+      transition: var(--brut-transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-btn:hover {
+      box-shadow: var(--brut-shadow-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ── Hero ── */
+    .page-hero {
+      background: var(--brut-secondary);
+      color: var(--brut-black);
+      border-bottom: var(--brut-border-thick);
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .page-hero .hero-accent {
+      color: var(--brut-primary);
+    }
+
+    .page-hero p {
+      font-size: 1.125rem;
+      max-width: 640px;
+      margin: 0 auto;
+      font-weight: 600;
+      color: var(--brut-black);
+    }
+
+    .last-updated {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 16px;
+      background: var(--brut-surface);
+      color: var(--brut-text);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow-sm);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Content ── */
+    .content-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      flex: 1;
+    }
+
+    .policy-section {
+      margin-bottom: 56px;
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin: 0 0 20px;
+      padding: 0 0 10px;
+      border-bottom: var(--brut-border-thick);
+      letter-spacing: -0.01em;
+    }
+
+    .policy-section h3 {
+      font-size: 1.125rem;
+      font-weight: 800;
+      margin: 28px 0 10px;
+    }
+
+    .policy-section p {
+      margin: 0 0 14px;
+    }
+
+    .policy-section > p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .policy-section ul {
+      margin: 10px 0 20px;
+      padding-left: 24px;
+    }
+
+    .policy-section li {
+      margin-bottom: 8px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .policy-section li::marker {
+      color: var(--brut-primary);
+    }
+
+    .info-card {
+      background: var(--brut-surface);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow-lg);
+      padding: 24px 28px;
+      margin: 24px 0;
+      transition: var(--brut-transition);
+    }
+
+    .info-card:hover {
+      transform: translate(2px, 2px);
+      box-shadow: var(--brut-shadow);
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+    }
+
+    .info-card p {
+      margin: 0;
+    }
+
+    .highlight-box {
+      background: var(--brut-green);
+      color: var(--brut-black);
+      border: var(--brut-border-thick);
+      box-shadow: var(--brut-shadow);
+      padding: 16px 20px;
+      font-weight: 700;
+      margin: 20px 0;
+      line-height: 1.5;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-list li {
+      padding: 10px 0;
+      border-bottom: var(--brut-border);
+      font-weight: 700;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .contact-list li:last-child {
+      border-bottom: none;
+    }
+
+    .contact-list strong {
+      flex-shrink: 0;
+      min-width: 100px;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--brut-surface);
+      border-top: var(--brut-border-thick);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+    }
+
+    .footer-sep {
+      color: var(--brut-primary);
+      font-weight: 800;
+    }
+
+    .footer-copy {
+      margin-top: 16px;
+      font-size: 0.8125rem;
+      opacity: 0.7;
+      font-weight: 600;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .page-hero {
+        padding: 40px 20px 32px;
+      }
+
+      .page-hero h1 {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+      }
+
+      .page-hero p {
+        font-size: 1rem;
+      }
+
+      .content-wrapper {
+        padding: 32px 20px 56px;
+      }
+
+      .site-header {
+        padding: 12px 16px;
+      }
+
+      .header-brand {
+        font-size: 1rem;
+      }
+
+      .header-nav a {
+        font-size: 0.75rem;
+      }
+
+      .policy-section {
+        margin-bottom: 40px;
+      }
+
+      .policy-section h2 {
+        font-size: 1.25rem;
+      }
+
+      .info-card {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .content-wrapper {
+        padding: 24px 16px 40px;
+      }
+
+      .policy-section ul {
+        padding-left: 20px;
+      }
+
+      .contact-list li {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .contact-list strong {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      <a href="popup.html">TextExpander</a>
+    </div>
+    <div class="header-nav">
+      <a href="popup.html">App</a>
+      <a href="privacy.html" class="active">Privacy Policy</a>
+      <a href="team.html">Team</a>
+      <button class="theme-btn" id="themeToggle" title="Toggle theme">
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>Privacy <span class="hero-accent">Policy</span></h1>
+    <p>How Trendloom Studio handles your data when you use the TextExpander extension.</p>
+    <div class="last-updated">Last Updated: June 24, 2026</div>
+  </section>
+
+  <div class="content-wrapper">
+
+    <!-- Introduction -->
+    <section class="policy-section" id="introduction">
+      <h2>1. Introduction</h2>
+      <p>
+        Trendloom Studio ("we," "our," or "us") respects your privacy and is committed to protecting your personal data.
+        This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use the
+        TextExpander browser extension ("the Extension").
+      </p>
+      <p>
+        TextExpander is a productivity tool that lets you create and manage text snippets. By using the Extension,
+        you agree to the practices described in this policy. If you do not agree, please discontinue use.
+      </p>
+      <div class="info-card">
+        <h3>Our Commitment</h3>
+        <p>
+          We believe in <strong>privacy by design</strong>. The Extension is built to minimize data collection
+          and keep your snippets under your control. Your data stays on your device unless you explicitly choose
+          to back it up or share it.
+        </p>
+      </div>
+    </section>
+
+    <!-- Information We Collect -->
+    <section class="policy-section" id="information-we-collect">
+      <h2>2. Information We Collect</h2>
+      <p>
+        We collect only the minimum information necessary to provide the Extension's core functionality:
+      </p>
+      <ul>
+        <li><strong>Snippet Data:</strong> The shortcuts, replacements, and configuration you create within the Extension are stored locally in your browser's storage.</li>
+        <li><strong>Usage Preferences:</strong> Theme preference (light/dark), active view selection, and UI state are stored locally to improve your experience.</li>
+        <li><strong>Anonymous Usage Data:</strong> If enabled, we may collect anonymous aggregate statistics about extension usage (e.g., number of expansions performed). This data cannot identify you personally.</li>
+      </ul>
+      <p>
+        We do <strong>not</strong> collect your browsing history, passwords, credit card information,
+        or any data from the websites you visit.
+      </p>
+    </section>
+
+    <!-- How We Use Information -->
+    <section class="policy-section" id="how-we-use">
+      <h2>3. How We Use Information</h2>
+      <p>
+        The information we collect is used solely for:
+      </p>
+      <ul>
+        <li><strong>Providing Service:</strong> Storing and expanding your text snippets when triggered.</li>
+        <li><strong>Improving Experience:</strong> Remembering your preferences (theme, layout) between sessions.</li>
+        <li><strong>Product Improvement:</strong> Anonymous analytics help us understand usage patterns and prioritize features.</li>
+      </ul>
+      <p>
+        We never sell, rent, or share your personal information with third parties for their marketing purposes.
+      </p>
+    </section>
+
+    <!-- Data Storage and Security -->
+    <section class="policy-section" id="data-storage">
+      <h2>4. Data Storage and Security</h2>
+      <div class="info-card">
+        <h3>Local-First Architecture</h3>
+        <p>
+          All snippet data is stored locally in your browser using the
+          <strong>chrome.storage.sync</strong> API. Data is encrypted in transit by your browser
+          and stored securely on your device. No snippet content is transmitted to our servers.
+        </p>
+      </div>
+      <p>
+        We implement appropriate technical and organizational measures to protect your information,
+        including:
+      </p>
+      <ul>
+        <li>Data stored exclusively in your browser's sandboxed storage environment</li>
+        <li>No server-side storage of snippet content</li>
+        <li>Regular security reviews of our codebase</li>
+        <li>Minimal permission model — only the permissions required for core functionality</li>
+      </ul>
+    </section>
+
+    <!-- Cookies and Tracking -->
+    <section class="policy-section" id="cookies">
+      <h2>5. Cookies and Tracking Technologies</h2>
+      <p>
+        The TextExpander extension does not use cookies. We do not track your browsing activity
+        across websites.
+      </p>
+      <p>
+        If you visit our website (trendloomstudio.com), standard cookies may be used for
+        analytics and site functionality. Please refer to our website's separate privacy notice
+        for details.
+      </p>
+    </section>
+
+    <!-- Third-Party Services -->
+    <section class="policy-section" id="third-party">
+      <h2>6. Third-Party Services</h2>
+      <p>
+        The Extension does not integrate with any third-party services that process your
+        snippet data. However, the following services are used for general operations:
+      </p>
+      <ul>
+        <li><strong>Google Fonts API:</strong> Loads font files (Space Grotesk, Inter, JetBrains Mono) for UI rendering. Your IP address may be transmitted to Google's servers.</li>
+        <li><strong>Chrome Web Store:</strong> Distribution of the Extension. Google's privacy policy applies to the store listing and update process.</li>
+      </ul>
+      <p>
+        We recommend reviewing the privacy policies of these third parties for more information.
+      </p>
+    </section>
+
+    <!-- User Rights -->
+    <section class="policy-section" id="user-rights">
+      <h2>7. User Rights</h2>
+      <p>
+        You have the following rights regarding your data:
+      </p>
+      <ul>
+        <li><strong>Access:</strong> View all your stored snippets and settings within the Extension's dashboard.</li>
+        <li><strong>Export:</strong> Export your snippets as a JSON file using the built-in export feature.</li>
+        <li><strong>Deletion:</strong> Delete individual snippets or clear all data via the Extension's settings.</li>
+        <li><strong>Control:</strong> Disable anonymous analytics at any time from the settings panel.</li>
+        <li><strong>Right to be Forgotten:</strong> Uninstall the Extension to remove all locally stored data from your browser.</li>
+      </ul>
+      <div class="highlight-box">
+        You are in full control of your data. No account is required to use TextExpander.
+      </div>
+    </section>
+
+    <!-- Data Retention -->
+    <section class="policy-section" id="data-retention">
+      <h2>8. Data Retention</h2>
+      <p>
+        Your snippet data is retained in your browser's storage until you:
+      </p>
+      <ul>
+        <li>Delete individual snippets through the Extension interface</li>
+        <li>Clear browser data for the Extension</li>
+        <li>Uninstall the Extension from your browser</li>
+      </ul>
+      <p>
+        Anonymous analytics data, if enabled, is retained for a maximum of 12 months before
+        being aggregated or deleted.
+      </p>
+    </section>
+
+    <!-- Changes -->
+    <section class="policy-section" id="changes">
+      <h2>9. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in our practices
+        or applicable laws. We will notify you of material changes by:
+      </p>
+      <ul>
+        <li>Updating the "Last Updated" date at the top of this page</li>
+        <li>Posting a notice within the Extension interface for significant changes</li>
+      </ul>
+      <p>
+        We encourage you to review this policy periodically to stay informed about how we
+        are protecting your information.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="policy-section" id="contact">
+      <h2>10. Contact Information</h2>
+      <p>
+        If you have any questions, concerns, or requests regarding this Privacy Policy or our
+        data practices, please contact us:
+      </p>
+      <div class="info-card">
+        <ul class="contact-list">
+          <li><strong>Company:</strong> Trendloom Studio</li>
+          <li><strong>Email:</strong> <a href="mailto:supports@trendloomstudio.com">supports@trendloomstudio.com</a></li>
+          <li><strong>Website:</strong> <a href="https://trendloomstudio.com" target="_blank">trendloomstudio.com</a></li>
+          <li><strong>Lead Developer:</strong> Ajit Waghare</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="popup.html">TextExpander</a>
+      <span class="footer-sep">|</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span class="footer-sep">|</span>
+      <a href="team.html">Team</a>
+      <span class="footer-sep">|</span>
+      <a href="mailto:supports@trendloomstudio.com">Contact</a>
+      <span class="footer-sep">|</span>
+      <span>Trendloom Studio</span>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 Trendloom Studio. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="theme.js"></script>
+
+</body>
+</html>
